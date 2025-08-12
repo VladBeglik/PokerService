@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+option csharp_namespace = "Poker.App.Infrastructure.Protobuf.CustomTypes";
+
+message LocalDateTimeC {
+
+    optional google.protobuf.Timestamp timestamp = 1;
+}

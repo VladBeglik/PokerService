@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+//import "Infrastructure/Protobuf/CustomTypes/Protos/local_date_time.proto";
+
+option csharp_namespace = "Poker.App.NoLImitHoldem.Models";
+
+message LobbyPlayersCountChangeDto {
+    int32 lobby_id = 1; //Идентификатор лобби
+    int32 count = 2; //Количество игроков
+}

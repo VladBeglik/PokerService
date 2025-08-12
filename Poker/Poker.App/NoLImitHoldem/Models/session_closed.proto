@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+import "Infrastructure/Protobuf/CustomTypes/Protos/decimal.proto";
+import "Infrastructure/Protobuf/CustomTypes/Protos/local_date_time.proto";
+import "google/protobuf/wrappers.proto";
+
+option csharp_namespace = "Poker.App.NoLImitHoldem.Models";
+
+message SessionClosedDto {
+    string session_id = 1;
+    google.protobuf.StringValue alter_id = 2;//альтернативный идентификатор сессии (идентификатор внешней системы)
+    string user_id = 3;//Идентификатор пользователя
+    int32 lobby_id = 4;//Идентификатор лобби
+    repeated string balance_reserved_transaction_ids = 5;//Идентификатор транзакзакций
+    LocalDateTimeC start_date_time = 6; //Дата и время начала сессии,
+    LocalDateTimeC end_date_time = 7; //Дата и время начала окончания,
+    google.protobuf.Int32Value association_id = 8; //идентификатор объеденияния
+    google.protobuf.Int32Value club_id = 9;// идентификатор клуба
+    DecimalC surplus_amount = 10;//остаток средств на окончание сесии
+    DecimalC reserved_amount = 11;//сумма резервации на начало сессии
+    int32 free_rounds = 12;//Количество бесплатных раундов
+}

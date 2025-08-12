@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+import "Infrastructure/Protobuf/CustomTypes/Protos/local_date_time.proto";
+
+option csharp_namespace = "Poker.App.NoLImitHoldem.Models";
+
+message LobbyDeletedDto {
+    int32 id = 1; // Id
+    string remover_id = 2; // Id игрока, который удалил стол
+    LocalDateTimeC end_date_time = 3; // Время удаления лобби
+}

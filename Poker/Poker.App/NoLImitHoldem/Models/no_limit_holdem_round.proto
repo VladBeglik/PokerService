@@ -1,0 +1,88 @@
+syntax = "proto3";
+
+import "Infrastructure/Protobuf/CustomTypes/Protos/decimal.proto";
+import "Infrastructure/Protobuf/CustomTypes/Protos/local_date_time.proto";
+import "google/protobuf/wrappers.proto";
+
+option csharp_namespace = "Poker.App.NoLImitHoldem.Models";
+
+message NoLimitHoldemRoundDto {
+    int32 lobby_id = 1; // Идентификатор лобби
+    google.protobuf.Int32Value association_id = 2; // Идентификатор клуба/союза
+    repeated PlayerDto players = 3; //Игроки
+    repeated NoLimitHoldemBetDto bets = 4; //Ставки игроков
+    bytes cards = 5;//карты стола
+    bool is_allience = 6;//признак союза
+    enum RoundStageType {
+        ROUND_STAGE_DEFAULT = 0;
+        PREFLOP = 1;
+        FLOP = 2;
+        TURN = 3;
+        RIVER = 4;
+        SHOWDOWN = 5;
+    }
+    RoundStageType stage = 7; // Стадия игры
+    LocalDateTimeC start_date_time = 8; // Время начала
+    LocalDateTimeC end_date_time = 9; // Время окончания
+}
+
+message PlayerDto {
+    int32 seat_number = 1;//номер места за столом
+    string user_id = 2;//идентификатор юзера
+    SeatStatus seat_status = 3;//статус места
+    enum SeatStatus
+    {
+        NONE = 0;
+        BUTTON = 1;
+        SMALL_BLIND = 2;
+        BUTTON_SMALL_BLIND = 3;
+        BIG_BLIND = 4;
+    }
+    DecimalC stack = 4;//текущий стек игрока
+    DecimalC pot = 5;//размер ставки
+    DecimalC payout = 6;//размер выигрыша
+    google.protobuf.Int32Value hand_rating = 7;//рейтинг карточной комбинации
+    bytes cards = 8;//карты игрока
+    bool is_leave = 9;//игрок покинул лобби, признак
+    DecimalC returned_balance = 10;//размер ставки
+    bool is_folded = 11;//признак - игрок сделал - fold
+    DecimalC rake = 12;//уплаченный рейк
+    string session_id = 13;//идентификатор сессии
+}
+
+message NoLimitHoldemBetDto {
+    string user_id = 1;//идентификатор юзера
+    enum RoundStageType {
+        ROUND_STAGE_DEFAULT = 0;
+        PREFLOP = 1;
+        FLOP = 2;
+        TURN = 3;
+        RIVER = 4;
+        SHOWDOWN = 5;
+    }
+    RoundStageType stage = 2; // Стадия игры
+    enum PlayerActionType { //Тип Тип события
+        ACTION_TYPE_DEFAULT = 0;
+        WILL_BE_FOLD_OR_CHECK = 1;
+        WILL_BE_CHECK = 2;
+        WILL_BE_CALL = 3;
+        WILL_BE_CALL_ANYWAY = 4;
+        FOLD = 5;
+        CHECK = 6;
+        CALL = 7;
+        BET = 8;
+        RAISE = 9;
+        ALL_IN = 10;
+        SMALL_BLIND = 11;
+        BIG_BLIND = 12;
+        LEAVE = 13;
+        UNQUEUE_BIG_BLIND = 14;
+    }
+    PlayerActionType player_action_type = 3;// Тип действия
+    LocalDateTimeC start_date_time = 4; // Время начала ставки
+    int32 action_time = 5; //время на ход
+    LocalDateTimeC end_date_time = 6; // Время совершения действия
+    DecimalC bet_amount = 7; //сумма ставки
+    PlayerActionType blind_type = 8; //тип блайда
+    DecimalC round_stage_bet = 9;//сумма ставок за текущий раунд торгов
+}

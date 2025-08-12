@@ -1,0 +1,75 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="AutoMapper" />
+    <Using Include="Bh.AutoMapper.Extensions" />
+    <Using Include="System" />
+    <Using Include="System.Collections.Generic" />
+    <Using Include="System.Linq" />
+    <Using Include="System.Threading" />
+    <Using Include="System.Threading.Tasks" />
+    <Using Include="MediatR" />
+    <Using Include="NodaTime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="12.0.0" />
+    <PackageReference Include="FluentValidation" Version="11.4.0" />
+    <PackageReference Include="Google.Apis.Core" Version="1.57.0" />
+    <PackageReference Include="MediatR" Version="11.1.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="7.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="7.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="7.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="7.0.0" />
+    <PackageReference Include="Google.Protobuf" Version="3.21.9" />
+    <PackageReference Include="Grpc.Tools" Version="2.50.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="morelinq" Version="3.3.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Audit\Audit.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\AutoMapper.Infrastructure\Bh.AutoMapper.Infrastructure\Bh.AutoMapper.Extensions.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Kafka.Infrastructure\Kafka.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\VolgaNamingConvention\VolgaNamingConvention.csproj" />
+    <ProjectReference Include="..\Poker.Domain\Poker.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Protobuf Include="Infrastructure\Protobuf\CustomTypes\Protos\*.proto" GrpcServices="None" />
+    <Protobuf Include="NoLImitHoldem\Models\*.proto" GrpcServices="None" />
+    <Protobuf Include="Omaha\Models\omaha_lobby.proto">
+      <GrpcServices>None</GrpcServices>
+      <Access>Public</Access>
+      <ProtoCompile>True</ProtoCompile>
+      <CompileOutputs>True</CompileOutputs>
+      <OutputDir>obj\Debug\net7.0\</OutputDir>
+      <Generator>MSBuild:Compile</Generator>
+    </Protobuf>
+    <Protobuf Include="System\Models\*.proto" GrpcServices="None" />
+    <Protobuf Include="Users\Models\*.proto" GrpcServices="None" />
+    <Protobuf Include="Lobbies\Models\*.proto" GrpcServices="None" />
+    <Protobuf Include="Sessions\Models\*.proto" GrpcServices="None" />
+    <Protobuf Update="NoLImitHoldem\Models\omaha_lobby.proto">
+      <Access>Public</Access>
+      <ProtoCompile>True</ProtoCompile>
+      <CompileOutputs>True</CompileOutputs>
+      <OutputDir>obj\Debug\net7.0\</OutputDir>
+      <Generator>MSBuild:Compile</Generator>
+    </Protobuf>
+  </ItemGroup>
+
+</Project>

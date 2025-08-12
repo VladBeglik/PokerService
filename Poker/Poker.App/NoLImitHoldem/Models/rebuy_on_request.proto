@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+import "Infrastructure/Protobuf/CustomTypes/Protos/local_date_time.proto";
+import "google/protobuf/wrappers.proto";
+import "Infrastructure/Protobuf/CustomTypes/Protos/decimal.proto";
+
+option csharp_namespace = "Poker.App.NoLImitHoldem.Models";
+
+message RebuyOnRequestDto {
+    string user_id = 1;//Идентификатор пользователя
+    int32 lobby_id = 2;//Идентификатор лобби
+    enum RebuyStatus { //Статус
+        NONE = 0;//Не установлено
+        REQUESTED = 1; //Запрошено
+        ACCEPTED = 2; //Принято
+        REJECTED = 3;//Отклонено
+        EXPIRED = 4; //Вышло время
+        ACCEPTED_BY_SYSTEM = 5;//Принято системой,
+    }
+    RebuyStatus rebuy_status = 3;//Тип действия
+    DecimalC rebuy_value = 4; // Минимальный фиксированный взнос
+    google.protobuf.StringValue manager_id = 5;//идентификатор пользователя отвественного за принятие решения
+    LocalDateTimeC date_time = 6; //Дата и время события (UTC)
+    google.protobuf.Int32Value association_id = 7; // Id клуба
+    string booking_id = 8; //Идентификатор брони 
+}

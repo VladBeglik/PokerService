@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+import "Infrastructure/Protobuf/CustomTypes/Protos/local_date_time.proto";
+
+option csharp_namespace = "Poker.App.NoLImitHoldem.Models";
+
+message PlayerHasMovedToLobbyDto {
+    string user_id = 1;//Идентификатор пользователя
+    int32 lobby_id = 2;//Идентификатор лобби
+    enum MoveType { //Тип действия
+        NONE = 0;//Не установлено
+        JOINED_THE_LOBBY = 2; //Присоеденился к лобби
+        SAT_AT_THE_TABLE = 3; //Сел за стол
+        TO_LEAVE_THE_TABLE = 4;//Встал из-за стола
+        DISCONNECTED_FROM_THE_LOBBY = 5; //Отсоеденился от лобби
+        TO_LEAVE_THE_TABLE_AND_DISCONNECT_FROM_LOBBY = 6; //Встал из-за стола и отсоеденился от лобби
+    }
+    MoveType move_type = 3;//Тип действия
+    LocalDateTimeC date_time = 4; //Дата и время события (UTC),
+    bool is_game_on = 5;//признак - сейчас идет игра
+}

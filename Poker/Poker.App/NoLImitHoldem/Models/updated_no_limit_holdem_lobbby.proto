@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+import "Infrastructure/Protobuf/CustomTypes/Protos/local_date_time.proto";
+import "google/protobuf/wrappers.proto";
+
+option csharp_namespace = "Poker.App.NoLImitHoldem.Models";
+
+message UpdatedNoLimitHoldemLobbyDto {
+    int32 id = 1; // Id
+    google.protobuf.Int32Value extensions_per_hour_count = 2; // Количество продлений на час (0 - откл)
+    LocalDateTimeC end_date_time = 3; // Время окончания лобби
+    google.protobuf.BoolValue is_auto_recreated = 4;//Автоматически воссоздавать после закрытия лобби (автооткрытие),
+    google.protobuf.BoolValue rebuy_on_request = 5;//Ребай по запросу
+    google.protobuf.Int32Value rounds_count_before_closing = 6;//Количество раздач до закрытия стола
+    google.protobuf.Int32Value extend_in_minutes = 8;//продлить действие в минутах
+    google.protobuf.BoolValue is_rebuy_in_allowed  = 9;//признак разрешен ли ребай
+}

@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+import "Infrastructure/Protobuf/CustomTypes/Protos/decimal.proto";
+import "Infrastructure/Protobuf/CustomTypes/Protos/local_date_time.proto";
+import "google/protobuf/wrappers.proto";
+
+option csharp_namespace = "Poker.App.Omaha.Models";
+
+message OmahaLobbyDto {
+    int32 id = 1; // Id
+    string name = 2; // Название лобби (стола)
+    int32 max_players_count = 3; // Максимальное количество игроков
+    int32 action_time = 4; // Время на ход, мм
+    enum GameType { // Тип игры
+        NONE = 0; // Не установлено
+        NO_LIMIT_HOLDEM = 1; // Безлимитный холдем покер
+        OMAHA = 2; // Омаха
+    }
+    GameType game_type = 5; // Поддержка флагов типа игры
+    DecimalC big_blind = 6; // Размер большого блайнда
+    DecimalC small_blind = 7; // Размер большого блайнда
+    DecimalC buy_in_min = 8; // Минимальный фиксированный взнос
+    DecimalC buy_in_max = 9; // Максимальный фиксированный взнос
+    int32 min_v_pip = 10; // Минимальный коэф неучастия
+    int32 v_pip_level = 11; // Уровень неучастия
+    google.protobuf.Int32Value hands_thrers_hold = 12; // Порог раздач (опцонально, если VPIPLevel !=0)
+    int32 players_count_for_auto_start = 13; // Количество игроков для старта (0 - автостарт выключен, 1-4 - количество игроков)
+    int32 extensions_per_hour_count = 14; // Количество продлений на час (0 - откл)
+    int32 calltime = 15; // Время, после которого можно покинуть стол, мин
+    bool is_gps_restriction = 16; // Ограничение по GPS
+    bool is_ip_restriction = 17; // Ограничение по эл. адресу
+    bool is_email_restriction = 18; // Ограничение по эл. адресу
+    string creator_id = 19; // Id игрока, который создал стол
+    LocalDateTimeC start_date_time = 20; // Время создания лобби
+    LocalDateTimeC end_date_time = 21; // Время окончания лобби
+    bool is_auto_recreated = 22;//Автоматически воссоздавать после закрытия лобби (автооткрытие),
+    bool rebuy_on_requerst = 23;//Ребай по запросу
+    int32 rounds_count_before_closing = 24;//Количество раздач до закрытия стола
+    google.protobuf.Int32Value alliance_id = 25; //Идентификатор союза
+    google.protobuf.Int32Value club_id = 26; //Идентификатор клуба
+        //bool is_deleted = 27; //Признак удаленного лобби
+    enum RakeType { // Тип игры
+        NONE_RAKE = 0; // Не установлено
+        DEALT_RAKE = 1; // Безлимитный холдем покер
+        CONTRIBUTED_RAKE = 2; // Омаха
+    }
+    RakeType rake_type = 28; // Тип рейка
+    int32 rake_value = 29; //значение рейка в процентах
+    bool is_rebuy_in_allowed  = 30;//признак разрешен ли ребай
+    google.protobuf.StringValue password = 31;//Пароль
+    bool is_straddle_allowed = 35;
+    bool is_mississippi_straddle_allowed = 36;
+}

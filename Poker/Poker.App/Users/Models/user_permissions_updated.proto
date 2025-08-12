@@ -1,0 +1,8 @@
+syntax = "proto3";
+
+option csharp_namespace = "Poker.App.Users.Models";
+
+message UserPermissionsUpdatedDto {
+  string user_id = 1;
+  string permissions_zip_str = 2;
+}

@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+import "Infrastructure/Protobuf/CustomTypes/Protos/decimal.proto";
+import "Infrastructure/Protobuf/CustomTypes/Protos/local_date_time.proto";
+import "google/protobuf/wrappers.proto";
+
+option csharp_namespace = "Poker.App.Sessions.Models";
+
+message SessionCreatedDto {
+    string session_id = 1;
+    google.protobuf.StringValue alter_id = 2;//альтернативный идентификатор сессии (идентификатор внешней системы)
+    string user_id = 3;//Идентификатор пользователя
+    int32 lobby_id = 4;//Идентификатор лобби
+    LocalDateTimeC start_date_time = 5; //Дата и время начала сессии,
+    google.protobuf.Int32Value association_id = 6; //идентификатор объеденияния
+    google.protobuf.Int32Value club_id = 7;// идентификатор клуба
+    DecimalC reserved_amount = 8;//сумма резервации на начало сессии
+}

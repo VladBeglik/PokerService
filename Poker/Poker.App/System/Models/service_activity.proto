@@ -1,0 +1,8 @@
+syntax = "proto3";
+
+option csharp_namespace = "Poker.App.System.Models";
+
+message ServiceActivityDto {
+    string service_name = 1; // название сервиса
+    bool is_active = 2; // признак работы сервиса. true - работает, false - не работает
+}

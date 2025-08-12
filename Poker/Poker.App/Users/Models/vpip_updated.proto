@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+import "Infrastructure/Protobuf/CustomTypes/Protos/local_date_time.proto";
+import "google/protobuf/wrappers.proto";
+
+option csharp_namespace = "Poker.App.Users.Models";
+
+message VpipUpdatedDto {
+    string user_id = 1;//Идентификатор пользователя
+    double VpipPercent = 2;//Процент Vpip
+    LocalDateTimeC date_time = 3; //Дата и время события (UTC),
+    google.protobuf.Int32Value association_id = 4;//идентификатор ассоциации
+}
